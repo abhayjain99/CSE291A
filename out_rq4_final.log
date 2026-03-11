@@ -1,0 +1,1724 @@
+============================================================
+RQ4 Final: Hierarchical trap scenario (seed 123)
+============================================================
+
+
+############################################################
+### STEP 1
+############################################################
+
+============================================================
+🗺️  [Commander] Step 0 | Mental Map: 0.0% explored | 0 victims known | 16 zones
+  👥 Free agents: ['scout_0', 'scout_1', 'scout_2', 'firefighter_0', 'firefighter_1', 'firefighter_2', 'medic_0', 'medic_1', 'medic_2', 'medic_3']
+[Commander] Computed path for scout_2: length 53
+[Commander] Computed path for scout_0: length 57
+[Commander] Computed path for scout_1: length 49
+[Commander] → scout_2: search_zone at (5, 5) (path=53 steps)
+[Commander] → scout_0: search_zone at (15, 5) (path=57 steps)
+[Commander] → scout_1: search_zone at (25, 5) (path=49 steps)
+============================================================
+
+>> [MsgBus] 3 commands sent to agents
+  << [scout_0] Received task from commander: TASK: search_zone at (15,5). Explore zone (0.0% explored).
+  OK [scout_0] Accepted task 'search_zone' -> (15, 5) with commander path (len=57)
+  OK [scout_0] Zone bounds set: (10,0)-(20,10)
+  .. [scout_0] pos=(39, 37) action=move task=active: search_zone path_len=56
+  << [scout_1] Received task from commander: TASK: search_zone at (25,5). Explore zone (0.0% explored).
+  OK [scout_1] Accepted task 'search_zone' -> (25, 5) with commander path (len=49)
+  OK [scout_1] Zone bounds set: (20,0)-(30,10)
+  .. [scout_1] pos=(49, 29) action=move task=active: search_zone path_len=48
+  << [scout_2] Received task from commander: TASK: search_zone at (5,5). Explore zone (0.0% explored).
+  OK [scout_2] Accepted task 'search_zone' -> (5, 5) with commander path (len=53)
+  OK [scout_2] Zone bounds set: (0,0)-(10,10)
+  .. [scout_2] pos=(28, 34) action=move task=active: search_zone path_len=52
+  .. [firefighter_0] pos=(40, 33) action=move task=none path_len=0
+  >> [firefighter_1] Rescue report -> commander at (6, 10)
+  .. [firefighter_1] pos=(6, 10) action=rescue task=none path_len=0
+  .. [firefighter_2] pos=(25, 15) action=move task=none path_len=0
+  .. [medic_0] pos=(6, 34) action=move task=none path_len=0
+  .. [medic_1] pos=(42, 14) action=move task=none path_len=0
+  .. [medic_2] pos=(34, 36) action=move task=none path_len=0
+  .. [medic_3] pos=(26, 8) action=move task=none path_len=0
+
+############################################################
+### STEP 2
+############################################################
+
+>> [MsgBus] 4 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from firefighter_1: 0 fires, 1 victim-cells, 0 blocked, 2 collapsed
+[Commander] Mental map updated: rescue at (6,10)
+
+============================================================
+🗺️  [Commander] Step 1 | Mental Map: 3.0% explored | 1 victims known | 16 zones
+  👥 Free agents: ['firefighter_0', 'firefighter_1', 'firefighter_2', 'medic_0', 'medic_1', 'medic_2', 'medic_3']
+[Commander] Warning: No path found for medic_0 from (6, 33) to (6, 11)
+[Commander] → medic_0: rescue_victims at (6, 11) (path=0 steps)
+============================================================
+
+>> [MsgBus] 1 commands sent to agents
+  >> [scout_0] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_0] pos=(39, 36) action=move task=active: search_zone path_len=55
+  .. [scout_1] pos=(49, 28) action=move task=active: search_zone path_len=47
+  .. [scout_2] pos=(28, 33) action=move task=active: search_zone path_len=51
+  .. [firefighter_0] pos=(40, 32) action=move task=none path_len=0
+  .. [firefighter_1] pos=(6, 10) action=move task=none path_len=0
+  .. [firefighter_2] pos=(25, 14) action=move task=none path_len=0
+  << [medic_0] Received task from commander: TASK: rescue_victims at (6,11). Collapsed building + 1 victims at (6,11).
+  ~~ [medic_0] Fallback: nearest reachable to (6, 11) is (5, 11) (dist=1)
+  !! [medic_0] Accepted task 'rescue_victims' -> (6, 11) with LOCAL fallback path (len=28)
+  .. [medic_0] pos=(6, 33) action=move task=active: rescue_victims path_len=27
+  .. [medic_1] pos=(42, 13) action=move task=none path_len=0
+  .. [medic_2] pos=(34, 35) action=move task=none path_len=0
+  .. [medic_3] pos=(25, 8) action=move task=none path_len=0
+
+############################################################
+### STEP 3
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 2 | Mental Map: 3.6% explored | 1 victims known | 16 zones
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+  👥 Free agents: ['firefighter_0', 'firefighter_1', 'firefighter_2', 'medic_1', 'medic_2', 'medic_3']
+[Commander] Warning: No path found for medic_3 from (24, 8) to (6, 11)
+[Commander] → medic_3: rescue_victims at (6, 11) (path=0 steps)
+============================================================
+
+>> [MsgBus] 1 commands sent to agents
+  >> [scout_0] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_0] pos=(39, 35) action=move task=active: search_zone path_len=54
+  .. [scout_1] pos=(49, 27) action=move task=active: search_zone path_len=46
+  .. [scout_2] pos=(28, 32) action=move task=active: search_zone path_len=50
+  .. [firefighter_0] pos=(40, 31) action=extinguish task=none path_len=0
+  .. [firefighter_1] pos=(7, 10) action=move task=none path_len=0
+  .. [firefighter_2] pos=(25, 13) action=move task=none path_len=0
+  .. [medic_0] pos=(6, 32) action=move task=active: rescue_victims path_len=26
+  .. [medic_1] pos=(42, 12) action=move task=none path_len=0
+  .. [medic_2] pos=(34, 34) action=move task=none path_len=0
+  << [medic_3] Received task from commander: TASK: rescue_victims at (6,11). Collapsed building + 1 victims at (6,11).
+  ~~ [medic_3] Fallback: nearest reachable to (6, 11) is (5, 11) (dist=1)
+  !! [medic_3] Accepted task 'rescue_victims' -> (6, 11) with LOCAL fallback path (len=23)
+  .. [medic_3] pos=(24, 8) action=move task=active: rescue_victims path_len=22
+
+############################################################
+### STEP 4
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 3 | Mental Map: 4.1% explored | 1 victims known | 16 zones
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+  👥 Free agents: ['firefighter_0', 'firefighter_1', 'firefighter_2', 'medic_1', 'medic_2']
+[Commander] Warning: No path found for medic_1 from (42, 11) to (6, 11)
+[Commander] → medic_1: rescue_victims at (6, 11) (path=0 steps)
+============================================================
+
+>> [MsgBus] 1 commands sent to agents
+  >> [scout_0] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_0] pos=(39, 34) action=move task=active: search_zone path_len=53
+  .. [scout_1] pos=(49, 26) action=move task=active: search_zone path_len=45
+  .. [scout_2] pos=(28, 31) action=move task=active: search_zone path_len=49
+  .. [firefighter_0] pos=(40, 31) action=extinguish task=none path_len=0
+  .. [firefighter_1] pos=(8, 10) action=move task=none path_len=0
+  .. [firefighter_2] pos=(25, 14) action=extinguish task=none path_len=0
+  .. [medic_0] pos=(5, 32) action=move task=active: rescue_victims path_len=25
+  << [medic_1] Received task from commander: TASK: rescue_victims at (6,11). Collapsed building + 1 victims at (6,11).
+  ~~ [medic_1] Fallback: nearest reachable to (6, 11) is (5, 11) (dist=1)
+  !! [medic_1] Accepted task 'rescue_victims' -> (6, 11) with LOCAL fallback path (len=44)
+  .. [medic_1] pos=(42, 11) action=move task=active: rescue_victims path_len=43
+  .. [medic_2] pos=(34, 33) action=move task=none path_len=0
+  .. [medic_3] pos=(23, 8) action=move task=active: rescue_victims path_len=21
+
+############################################################
+### STEP 5
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 4 | Mental Map: 4.6% explored | 1 victims known | 16 zones
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+  👥 Free agents: ['firefighter_0', 'firefighter_1', 'firefighter_2', 'medic_2']
+[Commander] Warning: No path found for medic_2 from (34, 32) to (6, 11)
+[Commander] → medic_2: rescue_victims at (6, 11) (path=0 steps)
+============================================================
+
+>> [MsgBus] 1 commands sent to agents
+  >> [scout_0] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_0] pos=(39, 33) action=move task=active: search_zone path_len=52
+  .. [scout_1] pos=(49, 25) action=move task=active: search_zone path_len=44
+  .. [scout_2] pos=(28, 30) action=move task=active: search_zone path_len=48
+  .. [firefighter_0] pos=(40, 31) action=extinguish task=none path_len=0
+  .. [firefighter_1] pos=(9, 10) action=move task=none path_len=0
+  .. [firefighter_2] pos=(25, 14) action=extinguish task=none path_len=0
+  .. [medic_0] pos=(4, 32) action=move task=active: rescue_victims path_len=24
+  .. [medic_1] pos=(41, 11) action=move task=active: rescue_victims path_len=42
+  << [medic_2] Received task from commander: TASK: rescue_victims at (6,11). Collapsed building + 1 victims at (6,11).
+  ~~ [medic_2] Fallback: nearest reachable to (6, 11) is (5, 11) (dist=1)
+  !! [medic_2] Accepted task 'rescue_victims' -> (6, 11) with LOCAL fallback path (len=53)
+  !! [medic_2] Victims in danger nearby at (34, 31), stopping to rescue
+  >> [medic_2] Rescue report -> commander at (34, 32)
+  .. [medic_2] pos=(34, 32) action=rescue task=active: rescue_victims path_len=53
+  .. [medic_3] pos=(22, 8) action=move task=active: rescue_victims path_len=20
+
+############################################################
+### STEP 6
+############################################################
+
+>> [MsgBus] 4 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from medic_2: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Mental map updated: rescue at (34,32)
+
+============================================================
+🗺️  [Commander] Step 5 | Mental Map: 5.5% explored | 2 victims known | 16 zones
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+  👥 Free agents: ['firefighter_0', 'firefighter_1', 'firefighter_2']
+============================================================
+
+  >> [scout_0] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_0] pos=(39, 32) action=move task=active: search_zone path_len=51
+  .. [scout_1] pos=(49, 24) action=move task=active: search_zone path_len=43
+  .. [scout_2] pos=(28, 29) action=move task=active: search_zone path_len=47
+  .. [firefighter_0] pos=(40, 31) action=move task=none path_len=0
+  .. [firefighter_1] pos=(10, 10) action=move task=none path_len=0
+  .. [firefighter_2] pos=(25, 14) action=move task=none path_len=0
+  .. [medic_0] pos=(3, 32) action=move task=active: rescue_victims path_len=23
+  .. [medic_1] pos=(40, 11) action=move task=active: rescue_victims path_len=41
+  .. [medic_2] pos=(34, 32) action=move task=active: rescue_victims path_len=52
+  .. [medic_3] pos=(21, 8) action=move task=active: rescue_victims path_len=19
+
+############################################################
+### STEP 7
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 6 | Mental Map: 6.0% explored | 2 victims known | 16 zones
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (35,35): victims=1, fires=0, explored=43%
+  👥 Free agents: ['firefighter_0', 'firefighter_1', 'firefighter_2']
+============================================================
+
+  >> [scout_0] Report -> commander: 1 fires, 0 victims, 0 blocked roads
+  .. [scout_0] pos=(39, 31) action=move task=active: search_zone path_len=50
+  .. [scout_1] pos=(49, 23) action=move task=active: search_zone path_len=42
+  .. [scout_2] pos=(28, 28) action=move task=active: search_zone path_len=46
+  .. [firefighter_0] pos=(41, 31) action=extinguish task=none path_len=0
+  .. [firefighter_1] pos=(11, 10) action=move task=none path_len=0
+  .. [firefighter_2] pos=(24, 14) action=extinguish task=none path_len=0
+  .. [medic_0] pos=(3, 31) action=move task=active: rescue_victims path_len=22
+  .. [medic_1] pos=(39, 11) action=move task=active: rescue_victims path_len=40
+  .. [medic_2] pos=(33, 32) action=move task=active: rescue_victims path_len=51
+  .. [medic_3] pos=(20, 8) action=move task=active: rescue_victims path_len=18
+
+############################################################
+### STEP 8
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 1 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 7 | Mental Map: 6.5% explored | 2 victims known | 16 zones
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (35,35): victims=1, fires=0, explored=46%
+  👥 Free agents: ['firefighter_0', 'firefighter_1', 'firefighter_2']
+[Commander] Warning: No path found for firefighter_0 from (41, 31) to (41, 29)
+[Commander] → firefighter_0: extinguish_fire at (41, 29) (path=0 steps)
+============================================================
+
+>> [MsgBus] 1 commands sent to agents
+  .. [scout_0] pos=(38, 31) action=move task=active: search_zone path_len=49
+  .. [scout_1] pos=(49, 22) action=move task=active: search_zone path_len=41
+  .. [scout_2] pos=(28, 27) action=move task=active: search_zone path_len=45
+  << [firefighter_0] Received task from commander: TASK: extinguish_fire at (41,29). Fire (intensity=22.8) at (41,29).
+  ~~ [firefighter_0] Fallback: nearest reachable to (41, 29) is (41, 28) (dist=1)
+  !! [firefighter_0] Accepted task 'extinguish_fire' -> (41, 29) with LOCAL fallback path (len=10)
+  .. [firefighter_0] pos=(41, 31) action=move task=active: extinguish_fire path_len=9
+  .. [firefighter_1] pos=(11, 11) action=move task=none path_len=0
+  .. [firefighter_2] pos=(24, 14) action=move task=none path_len=0
+  .. [medic_0] pos=(3, 30) action=move task=active: rescue_victims path_len=21
+  .. [medic_1] pos=(39, 10) action=move task=active: rescue_victims path_len=39
+  .. [medic_2] pos=(32, 32) action=move task=active: rescue_victims path_len=50
+  .. [medic_3] pos=(19, 8) action=move task=active: rescue_victims path_len=17
+
+############################################################
+### STEP 9
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 8 | Mental Map: 7.0% explored | 2 victims known | 16 zones
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (35,35): victims=1, fires=0, explored=46%
+  👥 Free agents: ['firefighter_1', 'firefighter_2']
+[Commander] Warning: No path found for firefighter_2 from (25, 14) to (41, 29)
+[Commander] → firefighter_2: extinguish_fire at (41, 29) (path=0 steps)
+============================================================
+
+>> [MsgBus] 1 commands sent to agents
+  .. [scout_0] pos=(38, 30) action=move task=active: search_zone path_len=48
+  .. [scout_1] pos=(49, 21) action=move task=active: search_zone path_len=40
+  .. [scout_2] pos=(28, 26) action=move task=active: search_zone path_len=44
+  .. [firefighter_0] pos=(40, 31) action=move task=active: extinguish_fire path_len=8
+  .. [firefighter_1] pos=(11, 12) action=move task=none path_len=0
+  << [firefighter_2] Received task from commander: TASK: extinguish_fire at (41,29). Fire (intensity=22.8) at (41,29).
+  ~~ [firefighter_2] Fallback: nearest reachable to (41, 29) is (41, 28) (dist=1)
+  !! [firefighter_2] Accepted task 'extinguish_fire' -> (41, 29) with LOCAL fallback path (len=31)
+  .. [firefighter_2] pos=(25, 14) action=move task=active: extinguish_fire path_len=30
+  .. [medic_0] pos=(3, 29) action=move task=active: rescue_victims path_len=20
+  .. [medic_1] pos=(38, 10) action=move task=active: rescue_victims path_len=38
+  .. [medic_2] pos=(31, 32) action=move task=active: rescue_victims path_len=49
+  .. [medic_3] pos=(18, 8) action=move task=active: rescue_victims path_len=16
+
+############################################################
+### STEP 10
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 9 | Mental Map: 7.6% explored | 2 victims known | 16 zones
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: ['firefighter_1']
+[Commander] Warning: No path found for firefighter_1 from (11, 13) to (41, 29)
+[Commander] → firefighter_1: extinguish_fire at (41, 29) (path=0 steps)
+============================================================
+
+>> [MsgBus] 1 commands sent to agents
+  .. [scout_0] pos=(38, 29) action=move task=active: search_zone path_len=47
+  .. [scout_1] pos=(49, 20) action=move task=active: search_zone path_len=39
+  .. [scout_2] pos=(28, 25) action=move task=active: search_zone path_len=43
+  .. [firefighter_0] pos=(39, 31) action=move task=active: extinguish_fire path_len=7
+  << [firefighter_1] Received task from commander: TASK: extinguish_fire at (41,29). Fire (intensity=22.8) at (41,29).
+  ~~ [firefighter_1] Fallback: nearest reachable to (41, 29) is (41, 28) (dist=1)
+  !! [firefighter_1] Accepted task 'extinguish_fire' -> (41, 29) with LOCAL fallback path (len=46)
+  .. [firefighter_1] pos=(11, 13) action=move task=active: extinguish_fire path_len=45
+  .. [firefighter_2] pos=(25, 15) action=move task=active: extinguish_fire path_len=29
+  .. [medic_0] pos=(3, 28) action=move task=active: rescue_victims path_len=19
+  .. [medic_1] pos=(37, 10) action=move task=active: rescue_victims path_len=37
+  .. [medic_2] pos=(30, 32) action=move task=active: rescue_victims path_len=48
+  .. [medic_3] pos=(17, 8) action=move task=active: rescue_victims path_len=15
+
+############################################################
+### STEP 11
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 10 | Mental Map: 8.1% explored | 2 victims known | 16 zones
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(38, 28) action=move task=active: search_zone path_len=46
+  .. [scout_1] pos=(49, 19) action=move task=active: search_zone path_len=38
+  .. [scout_2] pos=(28, 24) action=move task=active: search_zone path_len=42
+  .. [firefighter_0] pos=(38, 31) action=move task=active: extinguish_fire path_len=6
+  .. [firefighter_1] pos=(11, 14) action=move task=active: extinguish_fire path_len=44
+  .. [firefighter_2] pos=(25, 16) action=move task=active: extinguish_fire path_len=28
+  .. [medic_0] pos=(3, 27) action=move task=active: rescue_victims path_len=18
+  .. [medic_1] pos=(36, 10) action=move task=active: rescue_victims path_len=36
+  .. [medic_2] pos=(30, 31) action=move task=active: rescue_victims path_len=47
+  .. [medic_3] pos=(16, 8) action=move task=active: rescue_victims path_len=14
+
+############################################################
+### STEP 12
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 11 | Mental Map: 8.6% explored | 2 victims known | 16 zones
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(38, 27) action=move task=active: search_zone path_len=45
+  .. [scout_1] pos=(49, 18) action=move task=active: search_zone path_len=37
+  >> [scout_2] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_2] pos=(28, 23) action=move task=active: search_zone path_len=41
+  .. [firefighter_0] pos=(38, 30) action=move task=active: extinguish_fire path_len=5
+  .. [firefighter_1] pos=(12, 14) action=move task=active: extinguish_fire path_len=43
+  .. [firefighter_2] pos=(25, 17) action=move task=active: extinguish_fire path_len=27
+  .. [medic_0] pos=(3, 26) action=move task=active: rescue_victims path_len=17
+  .. [medic_1] pos=(35, 10) action=move task=active: rescue_victims path_len=35
+  .. [medic_2] pos=(30, 30) action=move task=active: rescue_victims path_len=46
+  !! [medic_3] Victims in danger nearby at (14, 7), stopping to rescue
+  >> [medic_3] Rescue report -> commander at (15, 8)
+  .. [medic_3] pos=(15, 8) action=rescue task=active: rescue_victims path_len=14
+
+############################################################
+### STEP 13
+############################################################
+
+>> [MsgBus] 4 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from medic_3: 0 fires, 1 victim-cells, 2 blocked, 1 collapsed
+[Commander] Mental map updated: rescue at (15,8)
+
+============================================================
+🗺️  [Commander] Step 12 | Mental Map: 9.8% explored | 3 victims known | 16 zones
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  >> [scout_0] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_0] pos=(38, 26) action=move task=active: search_zone path_len=44
+  .. [scout_1] pos=(49, 17) action=move task=active: search_zone path_len=36
+  .. [scout_2] pos=(27, 23) action=move task=active: search_zone path_len=40
+  .. [firefighter_0] pos=(38, 29) action=move task=active: extinguish_fire path_len=4
+  .. [firefighter_1] pos=(12, 15) action=move task=active: extinguish_fire path_len=42
+  .. [firefighter_2] pos=(26, 17) action=move task=active: extinguish_fire path_len=26
+  .. [medic_0] pos=(3, 25) action=move task=active: rescue_victims path_len=16
+  .. [medic_1] pos=(34, 10) action=move task=active: rescue_victims path_len=34
+  .. [medic_2] pos=(30, 29) action=move task=active: rescue_victims path_len=45
+  .. [medic_3] pos=(15, 8) action=move task=active: rescue_victims path_len=13
+
+############################################################
+### STEP 14
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 13 | Mental Map: 10.3% explored | 3 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  >> [scout_0] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_0] pos=(38, 25) action=move task=active: search_zone path_len=43
+  .. [scout_1] pos=(49, 16) action=move task=active: search_zone path_len=35
+  .. [scout_2] pos=(27, 22) action=move task=active: search_zone path_len=39
+  .. [firefighter_0] pos=(38, 28) action=move task=active: extinguish_fire path_len=3
+  .. [firefighter_1] pos=(12, 16) action=move task=active: extinguish_fire path_len=41
+  !! [firefighter_2] Victims in danger nearby at (28, 16), stopping to rescue
+  >> [firefighter_2] Rescue report -> commander at (27, 17)
+  .. [firefighter_2] pos=(27, 17) action=rescue task=active: extinguish_fire path_len=26
+  .. [medic_0] pos=(3, 24) action=move task=active: rescue_victims path_len=15
+  .. [medic_1] pos=(33, 10) action=move task=active: rescue_victims path_len=33
+  .. [medic_2] pos=(30, 28) action=move task=active: rescue_victims path_len=44
+  .. [medic_3] pos=(15, 9) action=move task=active: rescue_victims path_len=12
+
+############################################################
+### STEP 15
+############################################################
+
+>> [MsgBus] 4 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from firefighter_2: 3 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Mental map updated: rescue at (27,17)
+
+============================================================
+🗺️  [Commander] Step 14 | Mental Map: 11.2% explored | 4 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(37, 25) action=move task=active: search_zone path_len=42
+  .. [scout_1] pos=(49, 15) action=move task=active: search_zone path_len=34
+  .. [scout_2] pos=(27, 21) action=move task=active: search_zone path_len=38
+  .. [firefighter_0] pos=(39, 28) action=move task=active: extinguish_fire path_len=2
+  .. [firefighter_1] pos=(13, 16) action=move task=active: extinguish_fire path_len=40
+  .. [firefighter_2] pos=(27, 17) action=move task=active: extinguish_fire path_len=25
+  .. [medic_0] pos=(3, 23) action=move task=active: rescue_victims path_len=14
+  .. [medic_1] pos=(32, 10) action=move task=active: rescue_victims path_len=32
+  .. [medic_2] pos=(29, 28) action=move task=active: rescue_victims path_len=43
+  .. [medic_3] pos=(14, 9) action=move task=active: rescue_victims path_len=11
+
+############################################################
+### STEP 16
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 15 | Mental Map: 11.7% explored | 4 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (25,15): victims=1, fires=3, explored=9%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(37, 24) action=move task=active: search_zone path_len=41
+  .. [scout_1] pos=(49, 14) action=move task=active: search_zone path_len=33
+  .. [scout_2] pos=(27, 20) action=move task=active: search_zone path_len=37
+  .. [firefighter_0] pos=(40, 28) action=move task=active: extinguish_fire path_len=1
+  .. [firefighter_1] pos=(14, 16) action=move task=active: extinguish_fire path_len=39
+  .. [firefighter_2] pos=(28, 17) action=move task=active: extinguish_fire path_len=24
+  .. [medic_0] pos=(3, 22) action=move task=active: rescue_victims path_len=13
+  .. [medic_1] pos=(31, 10) action=move task=active: rescue_victims path_len=31
+  .. [medic_2] pos=(28, 28) action=move task=active: rescue_victims path_len=42
+  .. [medic_3] pos=(13, 9) action=move task=active: rescue_victims path_len=10
+
+############################################################
+### STEP 17
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 16 | Mental Map: 12.1% explored | 4 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (25,15): victims=1, fires=3, explored=14%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(37, 23) action=move task=active: search_zone path_len=40
+  .. [scout_1] pos=(49, 13) action=move task=active: search_zone path_len=32
+  .. [scout_2] pos=(27, 19) action=move task=active: search_zone path_len=36
+  .. [firefighter_0] pos=(41, 28) action=extinguish task=none path_len=0
+  .. [firefighter_1] pos=(15, 16) action=move task=active: extinguish_fire path_len=38
+  .. [firefighter_2] pos=(29, 17) action=move task=active: extinguish_fire path_len=23
+  .. [medic_0] pos=(3, 21) action=move task=active: rescue_victims path_len=12
+  .. [medic_1] pos=(30, 10) action=move task=active: rescue_victims path_len=30
+  .. [medic_2] pos=(28, 27) action=move task=active: rescue_victims path_len=41
+  .. [medic_3] pos=(12, 9) action=move task=active: rescue_victims path_len=9
+
+############################################################
+### STEP 18
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 17 | Mental Map: 12.5% explored | 4 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (25,15): victims=1, fires=3, explored=16%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: ['firefighter_0']
+[Commander] Warning: No path found for firefighter_0 from (41, 28) to (28, 16)
+[Commander] → firefighter_0: extinguish_fire at (28, 16) (path=0 steps)
+============================================================
+
+>> [MsgBus] 1 commands sent to agents
+  .. [scout_0] pos=(37, 22) action=move task=active: search_zone path_len=39
+  .. [scout_1] pos=(49, 12) action=move task=active: search_zone path_len=31
+  >> [scout_2] Report -> commander: 3 fires, 0 victims, 0 blocked roads
+  .. [scout_2] pos=(27, 18) action=move task=active: search_zone path_len=35
+  << [firefighter_0] Received task from commander: TASK: extinguish_fire at (28,16). Fire + 1 victims at (28,16). Extinguish and rescue.
+  ~~ [firefighter_0] Fallback: nearest reachable to (28, 16) is (29, 16) (dist=1)
+  !! [firefighter_0] Accepted task 'extinguish_fire' -> (28, 16) with LOCAL fallback path (len=25)
+  !! [firefighter_0] Victims in danger nearby at (42, 29), stopping to rescue
+  >> [firefighter_0] Rescue report -> commander at (41, 28)
+  .. [firefighter_0] pos=(41, 28) action=rescue task=active: extinguish_fire path_len=25
+  .. [firefighter_1] pos=(16, 16) action=move task=active: extinguish_fire path_len=37
+  .. [firefighter_2] pos=(30, 17) action=move task=active: extinguish_fire path_len=22
+  .. [medic_0] pos=(4, 21) action=move task=active: rescue_victims path_len=11
+  .. [medic_1] pos=(29, 10) action=move task=active: rescue_victims path_len=29
+  .. [medic_2] pos=(28, 26) action=move task=active: rescue_victims path_len=40
+  .. [medic_3] pos=(11, 9) action=move task=active: rescue_victims path_len=8
+
+############################################################
+### STEP 19
+############################################################
+
+>> [MsgBus] 4 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 3 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from firefighter_0: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Mental map updated: rescue at (41,28)
+
+============================================================
+🗺️  [Commander] Step 18 | Mental Map: 13.1% explored | 5 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (25,15): victims=1, fires=3, explored=18%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(37, 21) action=move task=active: search_zone path_len=38
+  .. [scout_1] pos=(49, 11) action=move task=active: search_zone path_len=30
+  >> [scout_2] Report -> commander: 6 fires, 0 victims, 0 blocked roads
+  .. [scout_2] pos=(27, 17) action=move task=active: search_zone path_len=34
+  .. [firefighter_0] pos=(41, 28) action=move task=active: extinguish_fire path_len=24
+  .. [firefighter_1] pos=(17, 16) action=move task=active: extinguish_fire path_len=36
+  .. [firefighter_2] pos=(31, 17) action=move task=active: extinguish_fire path_len=21
+  .. [medic_0] pos=(4, 20) action=move task=active: rescue_victims path_len=10
+  .. [medic_1] pos=(28, 10) action=move task=active: rescue_victims path_len=28
+  .. [medic_2] pos=(28, 25) action=move task=active: rescue_victims path_len=39
+  .. [medic_3] pos=(10, 9) action=move task=active: rescue_victims path_len=7
+
+############################################################
+### STEP 20
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 6 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 19 | Mental Map: 13.6% explored | 5 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (25,15): victims=1, fires=3, explored=20%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(37, 20) action=move task=active: search_zone path_len=37
+  .. [scout_1] pos=(49, 10) action=move task=active: search_zone path_len=29
+  >> [scout_2] Report -> commander: 6 fires, 0 victims, 0 blocked roads
+  .. [scout_2] pos=(26, 17) action=move task=active: search_zone path_len=33
+  .. [firefighter_0] pos=(41, 27) action=move task=active: extinguish_fire path_len=23
+  .. [firefighter_1] pos=(18, 16) action=move task=active: extinguish_fire path_len=35
+  .. [firefighter_2] pos=(32, 17) action=move task=active: extinguish_fire path_len=20
+  XX [medic_0] Obstacle at (4, 18), abandoning task
+  .. [medic_0] pos=(4, 19) action=noop task=none path_len=0
+  .. [medic_1] pos=(27, 10) action=move task=active: rescue_victims path_len=27
+  .. [medic_2] pos=(28, 24) action=move task=active: rescue_victims path_len=38
+  .. [medic_3] pos=(9, 9) action=move task=active: rescue_victims path_len=6
+
+############################################################
+### STEP 21
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 6 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 20 | Mental Map: 14.1% explored | 5 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (25,15): victims=1, fires=6, explored=25%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: ['medic_0']
+[Commander] Warning: No path found for medic_0 from (4, 19) to (14, 7)
+[Commander] → medic_0: rescue_victims at (14, 7) (path=0 steps)
+============================================================
+
+>> [MsgBus] 1 commands sent to agents
+  .. [scout_0] pos=(37, 19) action=move task=active: search_zone path_len=36
+  .. [scout_1] pos=(49, 9) action=move task=active: search_zone path_len=28
+  >> [scout_2] Report -> commander: 4 fires, 0 victims, 0 blocked roads
+  .. [scout_2] pos=(25, 17) action=move task=active: search_zone path_len=32
+  .. [firefighter_0] pos=(41, 26) action=move task=active: extinguish_fire path_len=22
+  !! [firefighter_1] Victims in danger nearby at (20, 15), stopping to rescue
+  >> [firefighter_1] Rescue report -> commander at (19, 16)
+  .. [firefighter_1] pos=(19, 16) action=rescue task=active: extinguish_fire path_len=35
+  .. [firefighter_2] pos=(33, 17) action=move task=active: extinguish_fire path_len=19
+  << [medic_0] Received task from commander: TASK: rescue_victims at (14,7). Collapsed building + 1 victims at (14,7).
+  ~~ [medic_0] Fallback: nearest reachable to (14, 7) is (16, 7) (dist=2)
+  !! [medic_0] Accepted task 'rescue_victims' -> (14, 7) with LOCAL fallback path (len=25)
+  .. [medic_0] pos=(4, 19) action=move task=active: rescue_victims path_len=24
+  .. [medic_1] pos=(26, 10) action=move task=active: rescue_victims path_len=26
+  .. [medic_2] pos=(28, 23) action=move task=active: rescue_victims path_len=37
+  .. [medic_3] pos=(8, 9) action=move task=active: rescue_victims path_len=5
+
+############################################################
+### STEP 22
+############################################################
+
+>> [MsgBus] 4 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 4 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from firefighter_1: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Mental map updated: rescue at (19,16)
+
+============================================================
+🗺️  [Commander] Step 21 | Mental Map: 15.0% explored | 6 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (25,15): victims=1, fires=6, explored=30%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(37, 18) action=move task=active: search_zone path_len=35
+  .. [scout_1] pos=(48, 9) action=move task=active: search_zone path_len=27
+  >> [scout_2] Report -> commander: 6 fires, 0 victims, 0 blocked roads
+  .. [scout_2] pos=(25, 16) action=move task=active: search_zone path_len=31
+  .. [firefighter_0] pos=(41, 25) action=move task=active: extinguish_fire path_len=21
+  .. [firefighter_1] pos=(19, 16) action=move task=active: extinguish_fire path_len=34
+  .. [firefighter_2] pos=(34, 17) action=move task=active: extinguish_fire path_len=18
+  .. [medic_0] pos=(5, 19) action=move task=active: rescue_victims path_len=23
+  .. [medic_1] pos=(25, 10) action=move task=active: rescue_victims path_len=25
+  .. [medic_2] pos=(27, 23) action=move task=active: rescue_victims path_len=36
+  .. [medic_3] pos=(7, 9) action=move task=active: rescue_victims path_len=4
+
+############################################################
+### STEP 23
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 6 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 22 | Mental Map: 15.6% explored | 6 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (25,15): victims=2, fires=6, explored=38%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(37, 17) action=move task=active: search_zone path_len=34
+  .. [scout_1] pos=(47, 9) action=move task=active: search_zone path_len=26
+  >> [scout_2] Report -> commander: 6 fires, 0 victims, 0 blocked roads
+  .. [scout_2] pos=(25, 15) action=move task=active: search_zone path_len=30
+  .. [firefighter_0] pos=(40, 25) action=move task=active: extinguish_fire path_len=20
+  .. [firefighter_1] pos=(20, 16) action=move task=active: extinguish_fire path_len=33
+  .. [firefighter_2] pos=(35, 17) action=move task=active: extinguish_fire path_len=17
+  .. [medic_0] pos=(5, 18) action=move task=active: rescue_victims path_len=22
+  .. [medic_1] pos=(24, 10) action=move task=active: rescue_victims path_len=24
+  .. [medic_2] pos=(27, 22) action=move task=active: rescue_victims path_len=35
+  .. [medic_3] pos=(6, 9) action=move task=active: rescue_victims path_len=3
+
+############################################################
+### STEP 24
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 6 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 23 | Mental Map: 16.2% explored | 6 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (25,15): victims=2, fires=8, explored=43%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(37, 16) action=move task=active: search_zone path_len=33
+  >> [scout_1] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_1] pos=(46, 9) action=move task=active: search_zone path_len=25
+  >> [scout_2] Report -> commander: 6 fires, 0 victims, 0 blocked roads
+  .. [scout_2] pos=(25, 14) action=move task=active: search_zone path_len=29
+  .. [firefighter_0] pos=(39, 25) action=move task=active: extinguish_fire path_len=19
+  .. [firefighter_1] pos=(21, 16) action=move task=active: extinguish_fire path_len=32
+  .. [firefighter_2] pos=(36, 17) action=move task=active: extinguish_fire path_len=16
+  .. [medic_0] pos=(5, 17) action=move task=active: rescue_victims path_len=21
+  .. [medic_1] pos=(23, 10) action=move task=active: rescue_victims path_len=23
+  .. [medic_2] pos=(27, 21) action=move task=active: rescue_victims path_len=34
+  .. [medic_3] pos=(5, 9) action=move task=active: rescue_victims path_len=2
+
+############################################################
+### STEP 25
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 6 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 24 | Mental Map: 16.8% explored | 6 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (25,15): victims=2, fires=8, explored=48%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(37, 15) action=move task=active: search_zone path_len=32
+  >> [scout_1] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_1] pos=(45, 9) action=move task=active: search_zone path_len=24
+  >> [scout_2] Report -> commander: 4 fires, 0 victims, 1 blocked roads
+  .. [scout_2] pos=(25, 13) action=move task=active: search_zone path_len=28
+  .. [firefighter_0] pos=(38, 25) action=move task=active: extinguish_fire path_len=18
+  .. [firefighter_1] pos=(22, 16) action=move task=active: extinguish_fire path_len=31
+  .. [firefighter_2] pos=(37, 17) action=move task=active: extinguish_fire path_len=15
+  .. [medic_0] pos=(5, 16) action=move task=active: rescue_victims path_len=20
+  .. [medic_1] pos=(23, 9) action=move task=active: rescue_victims path_len=22
+  .. [medic_2] pos=(27, 20) action=move task=active: rescue_victims path_len=33
+  .. [medic_3] pos=(5, 10) action=move task=active: rescue_victims path_len=1
+
+############################################################
+### STEP 26
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 4 fires, 0 victim-cells, 1 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 25 | Mental Map: 17.4% explored | 6 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (25,15): victims=2, fires=8, explored=53%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(36, 15) action=move task=active: search_zone path_len=31
+  >> [scout_1] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_1] pos=(44, 9) action=move task=active: search_zone path_len=23
+  >> [scout_2] Report -> commander: 3 fires, 0 victims, 1 blocked roads
+  .. [scout_2] pos=(25, 12) action=move task=active: search_zone path_len=27
+  .. [firefighter_0] pos=(37, 25) action=move task=active: extinguish_fire path_len=17
+  .. [firefighter_1] pos=(23, 16) action=move task=active: extinguish_fire path_len=30
+  .. [firefighter_2] pos=(37, 18) action=move task=active: extinguish_fire path_len=14
+  .. [medic_0] pos=(5, 15) action=move task=active: rescue_victims path_len=19
+  .. [medic_1] pos=(23, 8) action=move task=active: rescue_victims path_len=21
+  .. [medic_2] pos=(27, 19) action=move task=active: rescue_victims path_len=32
+  >> [medic_3] Rescue report -> commander at (5, 11)
+  .. [medic_3] pos=(5, 11) action=rescue task=none path_len=0
+
+############################################################
+### STEP 27
+############################################################
+
+>> [MsgBus] 4 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 3 fires, 0 victim-cells, 1 blocked, 0 collapsed
+[Commander] Report from medic_3: 0 fires, 0 victim-cells, 1 blocked, 2 collapsed
+[Commander] Mental map updated: rescue at (5,11)
+
+============================================================
+🗺️  [Commander] Step 26 | Mental Map: 18.2% explored | 6 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone ( 5,15): victims=1, fires=0, explored=8%
+   Zone (25,15): victims=2, fires=8, explored=58%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: ['medic_3']
+[Commander] Warning: No path found for medic_3 from (5, 11) to (14, 7)
+[Commander] → medic_3: rescue_victims at (14, 7) (path=0 steps)
+============================================================
+
+>> [MsgBus] 1 commands sent to agents
+  >> [scout_0] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_0] pos=(36, 14) action=move task=active: search_zone path_len=30
+  >> [scout_1] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_1] pos=(43, 9) action=move task=active: search_zone path_len=22
+  >> [scout_2] Report -> commander: 1 fires, 0 victims, 1 blocked roads
+  .. [scout_2] pos=(25, 11) action=move task=active: search_zone path_len=26
+  .. [firefighter_0] pos=(37, 24) action=move task=active: extinguish_fire path_len=16
+  .. [firefighter_1] pos=(24, 16) action=move task=active: extinguish_fire path_len=29
+  .. [firefighter_2] pos=(37, 19) action=move task=active: extinguish_fire path_len=13
+  .. [medic_0] pos=(5, 14) action=move task=active: rescue_victims path_len=18
+  .. [medic_1] pos=(22, 8) action=move task=active: rescue_victims path_len=20
+  .. [medic_2] pos=(27, 18) action=move task=active: rescue_victims path_len=31
+  << [medic_3] Received task from commander: TASK: rescue_victims at (14,7). Collapsed building + 1 victims at (14,7).
+  ~~ [medic_3] Fallback: nearest reachable to (14, 7) is (16, 7) (dist=2)
+  !! [medic_3] Accepted task 'rescue_victims' -> (14, 7) with LOCAL fallback path (len=16)
+  .. [medic_3] pos=(5, 11) action=move task=active: rescue_victims path_len=15
+
+############################################################
+### STEP 28
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 1 fires, 0 victim-cells, 1 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 27 | Mental Map: 18.8% explored | 6 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=2, fires=9, explored=63%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  >> [scout_0] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_0] pos=(36, 13) action=move task=active: search_zone path_len=29
+  >> [scout_1] Report -> commander: 1 fires, 1 victims, 0 blocked roads
+  .. [scout_1] pos=(42, 9) action=move task=active: search_zone path_len=21
+  >> [scout_2] Report -> commander: 0 fires, 0 victims, 1 blocked roads
+  .. [scout_2] pos=(25, 10) action=move task=active: search_zone path_len=25
+  .. [firefighter_0] pos=(37, 23) action=move task=active: extinguish_fire path_len=15
+  .. [firefighter_1] pos=(25, 16) action=move task=active: extinguish_fire path_len=28
+  .. [firefighter_2] pos=(37, 20) action=move task=active: extinguish_fire path_len=12
+  .. [medic_0] pos=(6, 14) action=move task=active: rescue_victims path_len=17
+  .. [medic_1] pos=(21, 8) action=move task=active: rescue_victims path_len=19
+  .. [medic_2] pos=(27, 17) action=move task=active: rescue_victims path_len=30
+  .. [medic_3] pos=(5, 10) action=move task=active: rescue_victims path_len=14
+
+############################################################
+### STEP 29
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 1 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 1 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 28 | Mental Map: 19.4% explored | 6 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=2, fires=9, explored=63%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  >> [scout_0] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_0] pos=(36, 12) action=move task=active: search_zone path_len=28
+  >> [scout_1] Report -> commander: 2 fires, 1 victims, 0 blocked roads
+  .. [scout_1] pos=(41, 9) action=move task=active: search_zone path_len=20
+  >> [scout_2] Report -> commander: 0 fires, 0 victims, 1 blocked roads
+  .. [scout_2] pos=(25, 9) action=move task=active: search_zone path_len=24
+  .. [firefighter_0] pos=(37, 22) action=move task=active: extinguish_fire path_len=14
+  .. [firefighter_1] pos=(25, 17) action=move task=active: extinguish_fire path_len=27
+  .. [firefighter_2] pos=(37, 21) action=move task=active: extinguish_fire path_len=11
+  .. [medic_0] pos=(7, 14) action=move task=active: rescue_victims path_len=16
+  .. [medic_1] pos=(20, 8) action=move task=active: rescue_victims path_len=18
+  .. [medic_2] pos=(26, 17) action=move task=active: rescue_victims path_len=29
+  .. [medic_3] pos=(5, 9) action=move task=active: rescue_victims path_len=13
+
+############################################################
+### STEP 30
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 2 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 1 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 29 | Mental Map: 20.0% explored | 7 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=2, fires=9, explored=63%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  >> [scout_0] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_0] pos=(36, 11) action=move task=active: search_zone path_len=27
+  >> [scout_1] Report -> commander: 4 fires, 1 victims, 0 blocked roads
+  .. [scout_1] pos=(40, 9) action=move task=active: search_zone path_len=19
+  .. [scout_2] pos=(25, 8) action=move task=active: search_zone path_len=23
+  .. [firefighter_0] pos=(37, 21) action=move task=active: extinguish_fire path_len=13
+  .. [firefighter_1] pos=(26, 17) action=move task=active: extinguish_fire path_len=26
+  .. [firefighter_2] pos=(37, 22) action=move task=active: extinguish_fire path_len=10
+  .. [medic_0] pos=(8, 14) action=move task=active: rescue_victims path_len=15
+  .. [medic_1] pos=(19, 8) action=move task=active: rescue_victims path_len=17
+  .. [medic_2] pos=(25, 17) action=move task=active: rescue_victims path_len=28
+  .. [medic_3] pos=(6, 9) action=move task=active: rescue_victims path_len=12
+
+############################################################
+### STEP 31
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 4 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+
+============================================================
+🗺️  [Commander] Step 30 | Mental Map: 20.4% explored | 7 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone (35, 5): victims=1, fires=1, explored=3%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=2, fires=9, explored=63%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  >> [scout_0] Report -> commander: 1 fires, 1 victims, 0 blocked roads
+  .. [scout_0] pos=(36, 10) action=move task=active: search_zone path_len=26
+  >> [scout_1] Report -> commander: 5 fires, 1 victims, 0 blocked roads
+  .. [scout_1] pos=(39, 9) action=move task=active: search_zone path_len=18
+  >> [scout_2] Report -> commander: 0 fires, 0 victims, 2 blocked roads
+  .. [scout_2] pos=(24, 8) action=move task=active: search_zone path_len=22
+  .. [firefighter_0] pos=(37, 20) action=move task=active: extinguish_fire path_len=12
+  .. [firefighter_1] pos=(27, 17) action=move task=active: extinguish_fire path_len=25
+  .. [firefighter_2] pos=(37, 23) action=move task=active: extinguish_fire path_len=9
+  .. [medic_0] pos=(8, 13) action=move task=active: rescue_victims path_len=14
+  .. [medic_1] pos=(18, 8) action=move task=active: rescue_victims path_len=16
+  .. [medic_2] pos=(25, 16) action=move task=active: rescue_victims path_len=27
+  .. [medic_3] pos=(7, 9) action=move task=active: rescue_victims path_len=11
+
+############################################################
+### STEP 32
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 1 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 5 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 2 blocked, 1 collapsed
+
+============================================================
+🗺️  [Commander] Step 31 | Mental Map: 21.1% explored | 7 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone (35, 5): victims=1, fires=3, explored=10%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=2, fires=9, explored=63%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  >> [scout_0] Report -> commander: 3 fires, 0 victims, 0 blocked roads
+  .. [scout_0] pos=(36, 9) action=move task=active: search_zone path_len=25
+  >> [scout_1] Report -> commander: 5 fires, 1 victims, 0 blocked roads
+  .. [scout_1] pos=(38, 9) action=move task=active: search_zone path_len=17
+  >> [scout_2] Report -> commander: 0 fires, 0 victims, 4 blocked roads
+  .. [scout_2] pos=(23, 8) action=move task=active: search_zone path_len=21
+  .. [firefighter_0] pos=(37, 19) action=move task=active: extinguish_fire path_len=11
+  .. [firefighter_1] pos=(28, 17) action=move task=active: extinguish_fire path_len=24
+  .. [firefighter_2] pos=(37, 24) action=move task=active: extinguish_fire path_len=8
+  .. [medic_0] pos=(9, 13) action=move task=active: rescue_victims path_len=13
+  .. [medic_1] pos=(17, 8) action=move task=active: rescue_victims path_len=15
+  .. [medic_2] pos=(24, 16) action=move task=active: rescue_victims path_len=26
+  .. [medic_3] pos=(8, 9) action=move task=active: rescue_victims path_len=10
+
+############################################################
+### STEP 33
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 3 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 5 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 4 blocked, 3 collapsed
+
+============================================================
+🗺️  [Commander] Step 32 | Mental Map: 21.5% explored | 7 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone (35, 5): victims=1, fires=4, explored=15%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=2, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  >> [scout_0] Report -> commander: 4 fires, 0 victims, 0 blocked roads
+  .. [scout_0] pos=(36, 8) action=move task=active: search_zone path_len=24
+  >> [scout_1] Report -> commander: 4 fires, 1 victims, 0 blocked roads
+  .. [scout_1] pos=(37, 9) action=move task=active: search_zone path_len=16
+  >> [scout_2] Report -> commander: 0 fires, 1 victims, 5 blocked roads
+  .. [scout_2] pos=(22, 8) action=move task=active: search_zone path_len=20
+  .. [firefighter_0] pos=(37, 18) action=move task=active: extinguish_fire path_len=10
+  .. [firefighter_1] pos=(29, 17) action=move task=active: extinguish_fire path_len=23
+  .. [firefighter_2] pos=(37, 25) action=move task=active: extinguish_fire path_len=7
+  .. [medic_0] pos=(9, 12) action=move task=active: rescue_victims path_len=12
+  .. [medic_1] pos=(16, 8) action=move task=active: rescue_victims path_len=14
+  .. [medic_2] pos=(23, 16) action=move task=active: rescue_victims path_len=25
+  .. [medic_3] pos=(9, 9) action=move task=active: rescue_victims path_len=9
+
+############################################################
+### STEP 34
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 4 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 4 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 1 victim-cells, 5 blocked, 5 collapsed
+
+============================================================
+🗺️  [Commander] Step 33 | Mental Map: 21.8% explored | 8 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone (35, 5): victims=1, fires=4, explored=18%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=2, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  >> [scout_0] Report -> commander: 4 fires, 0 victims, 0 blocked roads
+  .. [scout_0] pos=(36, 7) action=move task=active: search_zone path_len=23
+  >> [scout_1] Report -> commander: 3 fires, 0 victims, 0 blocked roads
+  .. [scout_1] pos=(36, 9) action=move task=active: search_zone path_len=15
+  >> [scout_2] Report -> commander: 0 fires, 1 victims, 6 blocked roads
+  .. [scout_2] pos=(21, 8) action=move task=active: search_zone path_len=19
+  .. [firefighter_0] pos=(37, 17) action=move task=active: extinguish_fire path_len=9
+  .. [firefighter_1] pos=(30, 17) action=move task=active: extinguish_fire path_len=22
+  .. [firefighter_2] pos=(38, 25) action=move task=active: extinguish_fire path_len=6
+  .. [medic_0] pos=(9, 11) action=move task=active: rescue_victims path_len=11
+  .. [medic_1] pos=(15, 8) action=move task=active: rescue_victims path_len=13
+  .. [medic_2] pos=(22, 16) action=move task=active: rescue_victims path_len=24
+  .. [medic_3] pos=(10, 9) action=move task=active: rescue_victims path_len=8
+
+############################################################
+### STEP 35
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 4 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 3 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 1 victim-cells, 6 blocked, 6 collapsed
+
+============================================================
+🗺️  [Commander] Step 34 | Mental Map: 22.2% explored | 8 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=16%
+   Zone (35, 5): victims=1, fires=5, explored=23%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=3, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  >> [scout_0] Report -> commander: 1 fires, 0 victims, 0 blocked roads
+  .. [scout_0] pos=(35, 7) action=move task=active: search_zone path_len=22
+  >> [scout_1] Report -> commander: 4 fires, 0 victims, 0 blocked roads
+  .. [scout_1] pos=(36, 8) action=move task=active: search_zone path_len=14
+  >> [scout_2] Report -> commander: 0 fires, 1 victims, 7 blocked roads
+  .. [scout_2] pos=(20, 8) action=move task=active: search_zone path_len=18
+  .. [firefighter_0] pos=(37, 16) action=move task=active: extinguish_fire path_len=8
+  .. [firefighter_1] pos=(31, 17) action=move task=active: extinguish_fire path_len=21
+  .. [firefighter_2] pos=(39, 25) action=move task=active: extinguish_fire path_len=5
+  .. [medic_0] pos=(9, 10) action=move task=active: rescue_victims path_len=10
+  .. [medic_1] pos=(15, 9) action=move task=active: rescue_victims path_len=12
+  .. [medic_2] pos=(21, 16) action=move task=active: rescue_victims path_len=23
+  .. [medic_3] pos=(11, 9) action=move task=active: rescue_victims path_len=7
+
+############################################################
+### STEP 36
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 1 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 4 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 1 victim-cells, 7 blocked, 6 collapsed
+
+============================================================
+🗺️  [Commander] Step 35 | Mental Map: 22.6% explored | 8 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=20%
+   Zone (35, 5): victims=1, fires=5, explored=28%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=3, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(34, 7) action=move task=active: search_zone path_len=21
+  >> [scout_1] Report -> commander: 4 fires, 0 victims, 0 blocked roads
+  .. [scout_1] pos=(36, 7) action=move task=active: search_zone path_len=13
+  >> [scout_2] Report -> commander: 0 fires, 1 victims, 5 blocked roads
+  .. [scout_2] pos=(19, 8) action=move task=active: search_zone path_len=17
+  .. [firefighter_0] pos=(36, 16) action=move task=active: extinguish_fire path_len=7
+  .. [firefighter_1] pos=(32, 17) action=move task=active: extinguish_fire path_len=20
+  .. [firefighter_2] pos=(40, 25) action=move task=active: extinguish_fire path_len=4
+  .. [medic_0] pos=(9, 9) action=move task=active: rescue_victims path_len=9
+  .. [medic_1] pos=(14, 9) action=move task=active: rescue_victims path_len=11
+  .. [medic_2] pos=(20, 16) action=move task=active: rescue_victims path_len=22
+  .. [medic_3] pos=(12, 9) action=move task=active: rescue_victims path_len=6
+
+############################################################
+### STEP 37
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 4 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 1 victim-cells, 5 blocked, 5 collapsed
+
+============================================================
+🗺️  [Commander] Step 36 | Mental Map: 23.0% explored | 8 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=24%
+   Zone (35, 5): victims=1, fires=5, explored=33%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=3, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(33, 7) action=move task=active: search_zone path_len=20
+  >> [scout_1] Report -> commander: 1 fires, 0 victims, 0 blocked roads
+  .. [scout_1] pos=(35, 7) action=move task=active: search_zone path_len=12
+  >> [scout_2] Report -> commander: 0 fires, 1 victims, 3 blocked roads
+  .. [scout_2] pos=(18, 8) action=move task=active: search_zone path_len=16
+  .. [firefighter_0] pos=(35, 16) action=move task=active: extinguish_fire path_len=6
+  .. [firefighter_1] pos=(33, 17) action=move task=active: extinguish_fire path_len=19
+  .. [firefighter_2] pos=(41, 25) action=move task=active: extinguish_fire path_len=3
+  .. [medic_0] pos=(10, 9) action=move task=active: rescue_victims path_len=8
+  .. [medic_1] pos=(13, 9) action=move task=active: rescue_victims path_len=10
+  .. [medic_2] pos=(19, 16) action=move task=active: rescue_victims path_len=21
+  .. [medic_3] pos=(13, 9) action=move task=active: rescue_victims path_len=5
+
+############################################################
+### STEP 38
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 1 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 1 victim-cells, 3 blocked, 3 collapsed
+
+============================================================
+🗺️  [Commander] Step 37 | Mental Map: 23.3% explored | 8 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=28%
+   Zone (35, 5): victims=1, fires=5, explored=38%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=3, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(32, 7) action=move task=active: search_zone path_len=19
+  .. [scout_1] pos=(34, 7) action=move task=active: search_zone path_len=11
+  >> [scout_2] Report -> commander: 0 fires, 0 victims, 3 blocked roads
+  .. [scout_2] pos=(17, 8) action=move task=active: search_zone path_len=15
+  .. [firefighter_0] pos=(34, 16) action=move task=active: extinguish_fire path_len=5
+  .. [firefighter_1] pos=(34, 17) action=move task=active: extinguish_fire path_len=18
+  .. [firefighter_2] pos=(41, 26) action=move task=active: extinguish_fire path_len=2
+  .. [medic_0] pos=(11, 9) action=move task=active: rescue_victims path_len=7
+  .. [medic_1] pos=(12, 9) action=move task=active: rescue_victims path_len=9
+  .. [medic_2] pos=(18, 16) action=move task=active: rescue_victims path_len=20
+  .. [medic_3] pos=(14, 9) action=move task=active: rescue_victims path_len=4
+
+############################################################
+### STEP 39
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 3 blocked, 1 collapsed
+
+============================================================
+🗺️  [Commander] Step 38 | Mental Map: 23.6% explored | 8 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=29%
+   Zone (35, 5): victims=1, fires=5, explored=43%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=3, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(31, 7) action=move task=active: search_zone path_len=18
+  .. [scout_1] pos=(33, 7) action=move task=active: search_zone path_len=10
+  >> [scout_2] Report -> commander: 0 fires, 0 victims, 3 blocked roads
+  .. [scout_2] pos=(16, 8) action=move task=active: search_zone path_len=14
+  .. [firefighter_0] pos=(33, 16) action=move task=active: extinguish_fire path_len=4
+  .. [firefighter_1] pos=(35, 17) action=move task=active: extinguish_fire path_len=17
+  .. [firefighter_2] pos=(41, 27) action=move task=active: extinguish_fire path_len=1
+  .. [medic_0] pos=(12, 9) action=move task=active: rescue_victims path_len=6
+  .. [medic_1] pos=(11, 9) action=move task=active: rescue_victims path_len=8
+  .. [medic_2] pos=(17, 16) action=move task=active: rescue_victims path_len=19
+  .. [medic_3] pos=(15, 9) action=move task=active: rescue_victims path_len=3
+
+############################################################
+### STEP 40
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 3 blocked, 2 collapsed
+
+============================================================
+🗺️  [Commander] Step 39 | Mental Map: 23.8% explored | 8 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=30%
+   Zone (35, 5): victims=1, fires=5, explored=48%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=3, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(30, 7) action=move task=active: search_zone path_len=17
+  .. [scout_1] pos=(32, 7) action=move task=active: search_zone path_len=9
+  XX [scout_2] Obstacle at (14, 8) during zone sweep, replanning
+  >> [scout_2] Report -> commander: 0 fires, 0 victims, 3 blocked roads
+  .. [scout_2] pos=(15, 8) action=move task=active: search_zone path_len=7
+  .. [firefighter_0] pos=(32, 16) action=move task=active: extinguish_fire path_len=3
+  .. [firefighter_1] pos=(36, 17) action=move task=active: extinguish_fire path_len=16
+  .. [firefighter_2] pos=(41, 28) action=extinguish task=none path_len=0
+  .. [medic_0] pos=(13, 9) action=move task=active: rescue_victims path_len=5
+  .. [medic_1] pos=(10, 9) action=move task=active: rescue_victims path_len=7
+  .. [medic_2] pos=(16, 16) action=move task=active: rescue_victims path_len=18
+  .. [medic_3] pos=(15, 8) action=move task=active: rescue_victims path_len=2
+
+############################################################
+### STEP 41
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 3 blocked, 4 collapsed
+
+============================================================
+🗺️  [Commander] Step 40 | Mental Map: 24.1% explored | 8 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=30%
+   Zone (35, 5): victims=1, fires=5, explored=48%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=3, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: ['firefighter_2']
+[Commander] Warning: No path found for firefighter_2 from (41, 28) to (28, 16)
+[Commander] → firefighter_2: extinguish_fire at (28, 16) (path=0 steps)
+============================================================
+
+>> [MsgBus] 1 commands sent to agents
+  .. [scout_0] pos=(29, 7) action=move task=active: search_zone path_len=16
+  .. [scout_1] pos=(31, 7) action=move task=active: search_zone path_len=8
+  >> [scout_2] Report -> commander: 0 fires, 0 victims, 3 blocked roads
+  .. [scout_2] pos=(15, 9) action=move task=active: search_zone path_len=6
+  .. [firefighter_0] pos=(31, 16) action=move task=active: extinguish_fire path_len=2
+  .. [firefighter_1] pos=(37, 17) action=move task=active: extinguish_fire path_len=15
+  << [firefighter_2] Received task from commander: TASK: extinguish_fire at (28,16). Fire + 1 victims at (28,16). Extinguish and rescue.
+  ~~ [firefighter_2] Fallback: nearest reachable to (28, 16) is (29, 16) (dist=1)
+  !! [firefighter_2] Accepted task 'extinguish_fire' -> (28, 16) with LOCAL fallback path (len=25)
+  .. [firefighter_2] pos=(41, 28) action=move task=active: extinguish_fire path_len=24
+  .. [medic_0] pos=(14, 9) action=move task=active: rescue_victims path_len=4
+  .. [medic_1] pos=(9, 9) action=move task=active: rescue_victims path_len=6
+  .. [medic_2] pos=(15, 16) action=move task=active: rescue_victims path_len=17
+  .. [medic_3] pos=(16, 8) action=move task=active: rescue_victims path_len=1
+
+############################################################
+### STEP 42
+############################################################
+
+>> [MsgBus] 3 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 3 blocked, 4 collapsed
+
+============================================================
+🗺️  [Commander] Step 41 | Mental Map: 24.6% explored | 8 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=32%
+   Zone (35, 5): victims=1, fires=5, explored=48%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=3, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: []
+============================================================
+
+  .. [scout_0] pos=(28, 7) action=move task=active: search_zone path_len=15
+  .. [scout_1] pos=(30, 7) action=move task=active: search_zone path_len=7
+  >> [scout_2] Report -> commander: 0 fires, 0 victims, 4 blocked roads
+  .. [scout_2] pos=(14, 9) action=move task=active: search_zone path_len=5
+  .. [firefighter_0] pos=(30, 16) action=move task=active: extinguish_fire path_len=1
+  .. [firefighter_1] pos=(37, 18) action=move task=active: extinguish_fire path_len=14
+  .. [firefighter_2] pos=(41, 27) action=move task=active: extinguish_fire path_len=23
+  .. [medic_0] pos=(15, 9) action=move task=active: rescue_victims path_len=3
+  .. [medic_1] pos=(8, 9) action=move task=active: rescue_victims path_len=5
+  .. [medic_2] pos=(14, 16) action=move task=active: rescue_victims path_len=16
+  >> [medic_3] Rescue report -> commander at (16, 7)
+  .. [medic_3] pos=(16, 7) action=rescue task=none path_len=0
+
+############################################################
+### STEP 43
+############################################################
+
+>> [MsgBus] 4 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 4 blocked, 4 collapsed
+[Commander] Report from medic_3: 0 fires, 0 victim-cells, 1 blocked, 0 collapsed
+[Commander] Mental map updated: rescue at (16,7)
+
+============================================================
+🗺️  [Commander] Step 42 | Mental Map: 24.8% explored | 8 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=32%
+   Zone (35, 5): victims=1, fires=5, explored=48%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=3, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: ['medic_3']
+[Commander] Warning: No path found for medic_3 from (16, 7) to (14, 7)
+[Commander] → medic_3: rescue_victims at (14, 7) (path=0 steps)
+============================================================
+
+>> [MsgBus] 1 commands sent to agents
+  .. [scout_0] pos=(27, 7) action=move task=active: search_zone path_len=14
+  .. [scout_1] pos=(29, 7) action=move task=active: search_zone path_len=6
+  >> [scout_2] Report -> commander: 0 fires, 0 victims, 4 blocked roads
+  .. [scout_2] pos=(13, 9) action=move task=active: search_zone path_len=4
+  .. [firefighter_0] pos=(29, 16) action=extinguish task=none path_len=0
+  .. [firefighter_1] pos=(37, 19) action=move task=active: extinguish_fire path_len=13
+  .. [firefighter_2] pos=(41, 26) action=move task=active: extinguish_fire path_len=22
+  .. [medic_0] pos=(15, 8) action=move task=active: rescue_victims path_len=2
+  .. [medic_1] pos=(7, 9) action=move task=active: rescue_victims path_len=4
+  .. [medic_2] pos=(13, 16) action=move task=active: rescue_victims path_len=15
+  << [medic_3] Received task from commander: TASK: rescue_victims at (14,7). Collapsed building + 1 victims at (14,7).
+  !! [medic_3] Accepted task 'rescue_victims' -> (14, 7) with LOCAL fallback path (len=0)
+  >> [medic_3] Rescue report -> commander at (16, 7)
+  .. [medic_3] pos=(16, 7) action=rescue task=none path_len=0
+
+############################################################
+### STEP 44
+############################################################
+
+>> [MsgBus] 4 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 4 blocked, 4 collapsed
+[Commander] Report from medic_3: 0 fires, 0 victim-cells, 1 blocked, 0 collapsed
+[Commander] Mental map updated: rescue at (16,7)
+
+============================================================
+🗺️  [Commander] Step 43 | Mental Map: 25.1% explored | 8 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=35%
+   Zone (35, 5): victims=1, fires=5, explored=48%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=3, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: ['firefighter_0', 'medic_3']
+[Commander] Warning: No path found for firefighter_0 from (29, 16) to (28, 16)
+[Commander] Warning: No path found for medic_3 from (16, 7) to (14, 7)
+[Commander] → firefighter_0: extinguish_fire at (28, 16) (path=0 steps)
+[Commander] → medic_3: rescue_victims at (14, 7) (path=0 steps)
+============================================================
+
+>> [MsgBus] 2 commands sent to agents
+  .. [scout_0] pos=(26, 7) action=move task=active: search_zone path_len=13
+  .. [scout_1] pos=(28, 7) action=move task=active: search_zone path_len=5
+  >> [scout_2] Report -> commander: 0 fires, 0 victims, 3 blocked roads
+  .. [scout_2] pos=(12, 9) action=move task=active: search_zone path_len=3
+  << [firefighter_0] Received task from commander: TASK: extinguish_fire at (28,16). Fire + 1 victims at (28,16). Extinguish and rescue.
+  !! [firefighter_0] Accepted task 'extinguish_fire' -> (28, 16) with LOCAL fallback path (len=0)
+  .. [firefighter_0] pos=(29, 16) action=extinguish task=none path_len=0
+  .. [firefighter_1] pos=(37, 20) action=move task=active: extinguish_fire path_len=12
+  .. [firefighter_2] pos=(41, 25) action=move task=active: extinguish_fire path_len=21
+  .. [medic_0] pos=(16, 8) action=move task=active: rescue_victims path_len=1
+  .. [medic_1] pos=(6, 9) action=move task=active: rescue_victims path_len=3
+  .. [medic_2] pos=(12, 16) action=move task=active: rescue_victims path_len=14
+  << [medic_3] Received task from commander: TASK: rescue_victims at (14,7). Collapsed building + 1 victims at (14,7).
+  !! [medic_3] Accepted task 'rescue_victims' -> (14, 7) with LOCAL fallback path (len=0)
+  >> [medic_3] Rescue report -> commander at (16, 7)
+  .. [medic_3] pos=(16, 7) action=rescue task=none path_len=0
+
+############################################################
+### STEP 45
+############################################################
+
+>> [MsgBus] 4 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 3 blocked, 4 collapsed
+[Commander] Report from medic_3: 0 fires, 0 victim-cells, 1 blocked, 0 collapsed
+[Commander] Mental map updated: rescue at (16,7)
+
+============================================================
+🗺️  [Commander] Step 44 | Mental Map: 25.3% explored | 8 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=38%
+   Zone (35, 5): victims=1, fires=5, explored=48%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=3, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: ['firefighter_0', 'medic_3']
+[Commander] Warning: No path found for firefighter_0 from (29, 16) to (28, 16)
+[Commander] Warning: No path found for medic_3 from (16, 7) to (14, 7)
+[Commander] → firefighter_0: extinguish_fire at (28, 16) (path=0 steps)
+[Commander] → medic_3: rescue_victims at (14, 7) (path=0 steps)
+============================================================
+
+>> [MsgBus] 2 commands sent to agents
+  .. [scout_0] pos=(25, 7) action=move task=active: search_zone path_len=12
+  .. [scout_1] pos=(27, 7) action=move task=active: search_zone path_len=4
+  >> [scout_2] Report -> commander: 0 fires, 0 victims, 2 blocked roads
+  .. [scout_2] pos=(11, 9) action=move task=active: search_zone path_len=2
+  << [firefighter_0] Received task from commander: TASK: extinguish_fire at (28,16). Fire + 1 victims at (28,16). Extinguish and rescue.
+  !! [firefighter_0] Accepted task 'extinguish_fire' -> (28, 16) with LOCAL fallback path (len=0)
+  .. [firefighter_0] pos=(29, 16) action=extinguish task=none path_len=0
+  .. [firefighter_1] pos=(37, 21) action=move task=active: extinguish_fire path_len=11
+  .. [firefighter_2] pos=(40, 25) action=move task=active: extinguish_fire path_len=20
+  >> [medic_0] Rescue report -> commander at (16, 7)
+  .. [medic_0] pos=(16, 7) action=rescue task=none path_len=0
+  .. [medic_1] pos=(5, 9) action=move task=active: rescue_victims path_len=2
+  .. [medic_2] pos=(12, 15) action=move task=active: rescue_victims path_len=13
+  << [medic_3] Received task from commander: TASK: rescue_victims at (14,7). Collapsed building + 1 victims at (14,7).
+  !! [medic_3] Accepted task 'rescue_victims' -> (14, 7) with LOCAL fallback path (len=0)
+  >> [medic_3] Rescue report -> commander at (16, 7)
+  .. [medic_3] pos=(16, 7) action=rescue task=none path_len=0
+
+############################################################
+### STEP 46
+############################################################
+
+>> [MsgBus] 5 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 2 blocked, 4 collapsed
+[Commander] Report from medic_0: 0 fires, 0 victim-cells, 1 blocked, 0 collapsed
+[Commander] Mental map updated: rescue at (16,7)
+[Commander] Report from medic_3: 0 fires, 0 victim-cells, 1 blocked, 0 collapsed
+[Commander] Mental map updated: rescue at (16,7)
+
+============================================================
+🗺️  [Commander] Step 45 | Mental Map: 25.8% explored | 8 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=41%
+   Zone (35, 5): victims=1, fires=5, explored=48%
+   Zone ( 5,15): victims=1, fires=0, explored=12%
+   Zone (25,15): victims=3, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: ['firefighter_0', 'medic_0', 'medic_3']
+[Commander] Warning: No path found for firefighter_0 from (29, 16) to (28, 16)
+[Commander] Warning: No path found for medic_0 from (16, 7) to (14, 7)
+[Commander] Warning: No path found for medic_3 from (16, 7) to (20, 10)
+[Commander] → firefighter_0: extinguish_fire at (28, 16) (path=0 steps)
+[Commander] → medic_0: rescue_victims at (14, 7) (path=0 steps)
+[Commander] → medic_3: rescue_victims at (20, 10) (path=0 steps)
+============================================================
+
+>> [MsgBus] 3 commands sent to agents
+  >> [scout_0] Report -> commander: 0 fires, 0 victims, 2 blocked roads
+  .. [scout_0] pos=(24, 7) action=move task=active: search_zone path_len=11
+  .. [scout_1] pos=(27, 6) action=move task=active: search_zone path_len=3
+  >> [scout_2] Report -> commander: 0 fires, 0 victims, 2 blocked roads
+  .. [scout_2] pos=(10, 9) action=move task=active: search_zone path_len=1
+  << [firefighter_0] Received task from commander: TASK: extinguish_fire at (28,16). Fire + 1 victims at (28,16). Extinguish and rescue.
+  !! [firefighter_0] Accepted task 'extinguish_fire' -> (28, 16) with LOCAL fallback path (len=0)
+  .. [firefighter_0] pos=(29, 16) action=extinguish task=none path_len=0
+  .. [firefighter_1] pos=(37, 22) action=move task=active: extinguish_fire path_len=10
+  .. [firefighter_2] pos=(39, 25) action=move task=active: extinguish_fire path_len=19
+  << [medic_0] Received task from commander: TASK: rescue_victims at (14,7). Collapsed building + 1 victims at (14,7).
+  !! [medic_0] Accepted task 'rescue_victims' -> (14, 7) with LOCAL fallback path (len=0)
+  >> [medic_0] Rescue report -> commander at (16, 7)
+  .. [medic_0] pos=(16, 7) action=rescue task=none path_len=0
+  .. [medic_1] pos=(5, 10) action=move task=active: rescue_victims path_len=1
+  .. [medic_2] pos=(12, 14) action=move task=active: rescue_victims path_len=12
+  << [medic_3] Received task from commander: TASK: rescue_victims at (20,10). Collapsed building + 1 victims at (20,10).
+  ~~ [medic_3] Fallback: nearest reachable to (20, 10) is (20, 9) (dist=1)
+  !! [medic_3] Accepted task 'rescue_victims' -> (20, 10) with LOCAL fallback path (len=7)
+  .. [medic_3] pos=(16, 7) action=move task=active: rescue_victims path_len=6
+
+############################################################
+### STEP 47
+############################################################
+
+>> [MsgBus] 4 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 2 blocked, 0 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 2 blocked, 4 collapsed
+[Commander] Report from medic_0: 0 fires, 0 victim-cells, 1 blocked, 0 collapsed
+[Commander] Mental map updated: rescue at (16,7)
+
+============================================================
+🗺️  [Commander] Step 46 | Mental Map: 26.2% explored | 8 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=41%
+   Zone (35, 5): victims=1, fires=5, explored=48%
+   Zone ( 5,15): victims=1, fires=0, explored=14%
+   Zone (25,15): victims=3, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: ['firefighter_0', 'medic_0']
+[Commander] Warning: No path found for firefighter_0 from (29, 16) to (28, 16)
+[Commander] Warning: No path found for medic_0 from (16, 7) to (14, 7)
+[Commander] → firefighter_0: extinguish_fire at (28, 16) (path=0 steps)
+[Commander] → medic_0: rescue_victims at (14, 7) (path=0 steps)
+============================================================
+
+>> [MsgBus] 2 commands sent to agents
+  >> [scout_0] Report -> commander: 0 fires, 0 victims, 4 blocked roads
+  .. [scout_0] pos=(23, 7) action=move task=active: search_zone path_len=10
+  >> [scout_1] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_1] pos=(27, 5) action=move task=active: search_zone path_len=2
+  >> [scout_2] Report -> commander: 0 fires, 0 victims, 1 blocked roads
+  .. [scout_2] pos=(9, 9) action=scan task=active: search_zone path_len=1
+  << [firefighter_0] Received task from commander: TASK: extinguish_fire at (28,16). Fire + 1 victims at (28,16). Extinguish and rescue.
+  !! [firefighter_0] Accepted task 'extinguish_fire' -> (28, 16) with LOCAL fallback path (len=0)
+  .. [firefighter_0] pos=(29, 16) action=extinguish task=none path_len=0
+  .. [firefighter_1] pos=(37, 23) action=move task=active: extinguish_fire path_len=9
+  .. [firefighter_2] pos=(38, 25) action=move task=active: extinguish_fire path_len=18
+  << [medic_0] Received task from commander: TASK: rescue_victims at (14,7). Collapsed building + 1 victims at (14,7).
+  !! [medic_0] Accepted task 'rescue_victims' -> (14, 7) with LOCAL fallback path (len=0)
+  >> [medic_0] Rescue report -> commander at (16, 7)
+  .. [medic_0] pos=(16, 7) action=rescue task=none path_len=0
+  >> [medic_1] Rescue report -> commander at (5, 11)
+  .. [medic_1] pos=(5, 11) action=rescue task=none path_len=0
+  .. [medic_2] pos=(11, 14) action=move task=active: rescue_victims path_len=11
+  .. [medic_3] pos=(17, 7) action=move task=active: rescue_victims path_len=5
+
+############################################################
+### STEP 48
+############################################################
+
+>> [MsgBus] 5 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 4 blocked, 2 collapsed
+[Commander] Report from scout_1: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 1 blocked, 7 collapsed
+[Commander] Report from medic_0: 0 fires, 0 victim-cells, 1 blocked, 0 collapsed
+[Commander] Mental map updated: rescue at (16,7)
+[Commander] Report from medic_1: 0 fires, 0 victim-cells, 1 blocked, 2 collapsed
+[Commander] Mental map updated: rescue at (5,11)
+
+============================================================
+🗺️  [Commander] Step 47 | Mental Map: 26.4% explored | 8 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=41%
+   Zone (35, 5): victims=1, fires=5, explored=48%
+   Zone ( 5,15): victims=1, fires=0, explored=16%
+   Zone (25,15): victims=3, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: ['firefighter_0', 'medic_0', 'medic_1']
+[Commander] Warning: No path found for firefighter_0 from (29, 16) to (28, 16)
+[Commander] Warning: No path found for medic_0 from (16, 7) to (14, 7)
+[Commander] Warning: No path found for medic_1 from (5, 11) to (20, 10)
+[Commander] → firefighter_0: extinguish_fire at (28, 16) (path=0 steps)
+[Commander] → medic_0: rescue_victims at (14, 7) (path=0 steps)
+[Commander] → medic_1: rescue_victims at (20, 10) (path=0 steps)
+============================================================
+
+>> [MsgBus] 3 commands sent to agents
+  XX [scout_0] Obstacle at (21, 7) during zone sweep, replanning
+  >> [scout_0] Report -> commander: 0 fires, 0 victims, 5 blocked roads
+  .. [scout_0] pos=(22, 7) action=move task=active: search_zone path_len=4
+  >> [scout_1] Report -> commander: 0 fires, 1 victims, 0 blocked roads
+  .. [scout_1] pos=(26, 5) action=move task=active: search_zone path_len=1
+  >> [scout_2] Report -> commander: 0 fires, 0 victims, 1 blocked roads
+  .. [scout_2] pos=(9, 9) action=move task=active: search_zone path_len=2
+  << [firefighter_0] Received task from commander: TASK: extinguish_fire at (28,16). Fire + 1 victims at (28,16). Extinguish and rescue.
+  !! [firefighter_0] Accepted task 'extinguish_fire' -> (28, 16) with LOCAL fallback path (len=0)
+  .. [firefighter_0] pos=(29, 16) action=extinguish task=none path_len=0
+  .. [firefighter_1] pos=(37, 24) action=move task=active: extinguish_fire path_len=8
+  .. [firefighter_2] pos=(37, 25) action=move task=active: extinguish_fire path_len=17
+  << [medic_0] Received task from commander: TASK: rescue_victims at (14,7). Collapsed building + 1 victims at (14,7).
+  !! [medic_0] Accepted task 'rescue_victims' -> (14, 7) with LOCAL fallback path (len=0)
+  >> [medic_0] Rescue report -> commander at (16, 7)
+  .. [medic_0] pos=(16, 7) action=rescue task=none path_len=0
+  << [medic_1] Received task from commander: TASK: rescue_victims at (20,10). Collapsed building + 1 victims at (20,10).
+  ~~ [medic_1] Fallback: nearest reachable to (20, 10) is (20, 9) (dist=1)
+  !! [medic_1] Accepted task 'rescue_victims' -> (20, 10) with LOCAL fallback path (len=20)
+  .. [medic_1] pos=(5, 11) action=move task=active: rescue_victims path_len=19
+  .. [medic_2] pos=(10, 14) action=move task=active: rescue_victims path_len=10
+  .. [medic_3] pos=(18, 7) action=move task=active: rescue_victims path_len=4
+
+############################################################
+### STEP 49
+############################################################
+
+>> [MsgBus] 4 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 5 blocked, 4 collapsed
+[Commander] Report from scout_1: 0 fires, 1 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 1 blocked, 7 collapsed
+[Commander] Report from medic_0: 0 fires, 0 victim-cells, 1 blocked, 0 collapsed
+[Commander] Mental map updated: rescue at (16,7)
+
+============================================================
+🗺️  [Commander] Step 48 | Mental Map: 26.4% explored | 8 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=41%
+   Zone (35, 5): victims=1, fires=5, explored=48%
+   Zone ( 5,15): victims=1, fires=0, explored=16%
+   Zone (25,15): victims=3, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: ['firefighter_0', 'medic_0']
+[Commander] Warning: No path found for firefighter_0 from (29, 16) to (28, 16)
+[Commander] Warning: No path found for medic_0 from (16, 7) to (14, 7)
+[Commander] → firefighter_0: extinguish_fire at (28, 16) (path=0 steps)
+[Commander] → medic_0: rescue_victims at (14, 7) (path=0 steps)
+============================================================
+
+>> [MsgBus] 2 commands sent to agents
+  >> [scout_0] Report -> commander: 0 fires, 0 victims, 5 blocked roads
+  .. [scout_0] pos=(22, 8) action=move task=active: search_zone path_len=3
+  .. [scout_1] pos=(25, 5) action=scan task=active: search_zone path_len=1
+  >> [scout_2] Report -> commander: 0 fires, 0 victims, 1 blocked roads
+  .. [scout_2] pos=(8, 9) action=move task=active: search_zone path_len=1
+  << [firefighter_0] Received task from commander: TASK: extinguish_fire at (28,16). Fire + 1 victims at (28,16). Extinguish and rescue.
+  !! [firefighter_0] Accepted task 'extinguish_fire' -> (28, 16) with LOCAL fallback path (len=0)
+  .. [firefighter_0] pos=(29, 16) action=extinguish task=none path_len=0
+  .. [firefighter_1] pos=(37, 25) action=move task=active: extinguish_fire path_len=7
+  .. [firefighter_2] pos=(37, 24) action=move task=active: extinguish_fire path_len=16
+  << [medic_0] Received task from commander: TASK: rescue_victims at (14,7). Collapsed building + 1 victims at (14,7).
+  !! [medic_0] Accepted task 'rescue_victims' -> (14, 7) with LOCAL fallback path (len=0)
+  >> [medic_0] Rescue report -> commander at (16, 7)
+  .. [medic_0] pos=(16, 7) action=rescue task=none path_len=0
+  .. [medic_1] pos=(5, 10) action=move task=active: rescue_victims path_len=18
+  .. [medic_2] pos=(9, 14) action=move task=active: rescue_victims path_len=9
+  .. [medic_3] pos=(19, 7) action=move task=active: rescue_victims path_len=3
+
+############################################################
+### STEP 50
+############################################################
+
+>> [MsgBus] 4 reports delivered to commander
+[Commander] Report from scout_0: 0 fires, 0 victim-cells, 5 blocked, 5 collapsed
+[Commander] Report from scout_1: 0 fires, 0 victim-cells, 0 blocked, 0 collapsed
+[Commander] Report from scout_2: 0 fires, 0 victim-cells, 1 blocked, 10 collapsed
+[Commander] Report from medic_0: 0 fires, 0 victim-cells, 1 blocked, 0 collapsed
+[Commander] Mental map updated: rescue at (16,7)
+
+============================================================
+🗺️  [Commander] Step 49 | Mental Map: 26.5% explored | 8 victims known | 16 zones
+   Zone (15, 5): victims=1, fires=0, explored=41%
+   Zone (35, 5): victims=1, fires=5, explored=48%
+   Zone ( 5,15): victims=1, fires=0, explored=16%
+   Zone (25,15): victims=3, fires=9, explored=69%
+   Zone (35,35): victims=1, fires=0, explored=50%
+  👥 Free agents: ['firefighter_0', 'medic_0']
+[Commander] Warning: No path found for firefighter_0 from (29, 16) to (28, 16)
+[Commander] Warning: No path found for medic_0 from (16, 7) to (14, 7)
+[Commander] → firefighter_0: extinguish_fire at (28, 16) (path=0 steps)
+[Commander] → medic_0: rescue_victims at (14, 7) (path=0 steps)
+============================================================
+
+>> [MsgBus] 2 commands sent to agents
+  >> [scout_0] Report -> commander: 0 fires, 0 victims, 6 blocked roads
+  .. [scout_0] pos=(21, 8) action=move task=active: search_zone path_len=2
+  .. [scout_1] pos=(25, 5) action=move task=active: search_zone path_len=2
+  >> [scout_2] Report -> commander: 0 fires, 0 victims, 3 blocked roads
+  .. [scout_2] pos=(7, 9) action=scan task=active: search_zone path_len=1
+  << [firefighter_0] Received task from commander: TASK: extinguish_fire at (28,16). Fire + 1 victims at (28,16). Extinguish and rescue.
+  !! [firefighter_0] Accepted task 'extinguish_fire' -> (28, 16) with LOCAL fallback path (len=0)
+  .. [firefighter_0] pos=(29, 16) action=extinguish task=none path_len=0
+  .. [firefighter_1] pos=(38, 25) action=move task=active: extinguish_fire path_len=6
+  .. [firefighter_2] pos=(37, 23) action=move task=active: extinguish_fire path_len=15
+  << [medic_0] Received task from commander: TASK: rescue_victims at (14,7). Collapsed building + 1 victims at (14,7).
+  !! [medic_0] Accepted task 'rescue_victims' -> (14, 7) with LOCAL fallback path (len=0)
+  >> [medic_0] Rescue report -> commander at (16, 7)
+  .. [medic_0] pos=(16, 7) action=rescue task=none path_len=0
+  .. [medic_1] pos=(5, 9) action=move task=active: rescue_victims path_len=17
+  .. [medic_2] pos=(8, 14) action=move task=active: rescue_victims path_len=8
+  .. [medic_3] pos=(19, 8) action=move task=active: rescue_victims path_len=2

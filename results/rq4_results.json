@@ -1,0 +1,140 @@
+{
+  "experiment": "RQ4",
+  "metric": "Global vs Local Efficiency",
+  "scenario": "trap_scenario",
+  "conditions": {
+    "hierarchical": {
+      "survivor_rate_mean": 0.24672976908674848,
+      "survivor_rate_std": 0.07565762187533615,
+      "rescued_mean": 5.4,
+      "rescued_post_collapse_mean": 2.6,
+      "rescued_post_collapse_std": 1.624807680927192,
+      "per_seed": [
+        {
+          "seed": 123,
+          "survivor_rate": 0.25,
+          "rescued": 6,
+          "rescued_at_collapse": 2,
+          "rescued_post_collapse": 4,
+          "total_victims": 24,
+          "dead": 16,
+          "alive_unrescued": 2,
+          "simulation_steps": 50
+        },
+        {
+          "seed": 124,
+          "survivor_rate": 0.21052631578947367,
+          "rescued": 4,
+          "rescued_at_collapse": 3,
+          "rescued_post_collapse": 1,
+          "total_victims": 19,
+          "dead": 15,
+          "alive_unrescued": 0,
+          "simulation_steps": 45
+        },
+        {
+          "seed": 125,
+          "survivor_rate": 0.18181818181818182,
+          "rescued": 4,
+          "rescued_at_collapse": 3,
+          "rescued_post_collapse": 1,
+          "total_victims": 22,
+          "dead": 18,
+          "alive_unrescued": 0,
+          "simulation_steps": 49
+        },
+        {
+          "seed": 126,
+          "survivor_rate": 0.391304347826087,
+          "rescued": 9,
+          "rescued_at_collapse": 4,
+          "rescued_post_collapse": 5,
+          "total_victims": 23,
+          "dead": 14,
+          "alive_unrescued": 0,
+          "simulation_steps": 49
+        },
+        {
+          "seed": 127,
+          "survivor_rate": 0.2,
+          "rescued": 4,
+          "rescued_at_collapse": 2,
+          "rescued_post_collapse": 2,
+          "total_victims": 20,
+          "dead": 16,
+          "alive_unrescued": 0,
+          "simulation_steps": 45
+        }
+      ]
+    },
+    "decentralized": {
+      "survivor_rate_mean": 0.49295739348370926,
+      "survivor_rate_std": 0.17283249451886443,
+      "rescued_mean": 9.8,
+      "rescued_post_collapse_mean": 6.4,
+      "rescued_post_collapse_std": 3.3823069050575527,
+      "per_seed": [
+        {
+          "seed": 123,
+          "survivor_rate": 0.5714285714285714,
+          "rescued": 12,
+          "rescued_at_collapse": 5,
+          "rescued_post_collapse": 7,
+          "total_victims": 21,
+          "dead": 8,
+          "alive_unrescued": 1,
+          "simulation_steps": 50
+        },
+        {
+          "seed": 124,
+          "survivor_rate": 0.3684210526315789,
+          "rescued": 7,
+          "rescued_at_collapse": 3,
+          "rescued_post_collapse": 4,
+          "total_victims": 19,
+          "dead": 11,
+          "alive_unrescued": 1,
+          "simulation_steps": 50
+        },
+        {
+          "seed": 125,
+          "survivor_rate": 0.23809523809523808,
+          "rescued": 5,
+          "rescued_at_collapse": 3,
+          "rescued_post_collapse": 2,
+          "total_victims": 21,
+          "dead": 15,
+          "alive_unrescued": 1,
+          "simulation_steps": 50
+        },
+        {
+          "seed": 126,
+          "survivor_rate": 0.55,
+          "rescued": 11,
+          "rescued_at_collapse": 4,
+          "rescued_post_collapse": 7,
+          "total_victims": 20,
+          "dead": 9,
+          "alive_unrescued": 0,
+          "simulation_steps": 49
+        },
+        {
+          "seed": 127,
+          "survivor_rate": 0.7368421052631579,
+          "rescued": 14,
+          "rescued_at_collapse": 2,
+          "rescued_post_collapse": 12,
+          "total_victims": 19,
+          "dead": 5,
+          "alive_unrescued": 0,
+          "simulation_steps": 40
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "num_seeds": 5,
+    "trap_collapse_step": 10,
+    "config_path": "/Users/abhayjain/Downloads/urban_seismic_resilience-main-final/configs/trap_scenario.yaml"
+  }
+}
